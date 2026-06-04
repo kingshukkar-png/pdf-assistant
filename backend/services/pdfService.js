@@ -1,93 +1,56 @@
-import {
-    PDFLoader,
-} from "@langchain/community/document_loaders/fs/pdf";
-
-import {
-    RecursiveCharacterTextSplitter,
-} from "@langchain/textsplitters";
-
-import {
-    saveToVectorDB,
-} from "./vectorService.js";
+import fs from "fs";
+import pdf from "pdf-parse/lib/pdf-parse.js";
 
 // ==================== GENERATE PDF NAME ====================
 
-function generateReadablePdfName(
-    originalFileName
-) {
-    const safeFileName =
-        originalFileName ||
-        `document_${Date.now()}.pdf`;
-
-    const fileName =
-        safeFileName.replace(
-            /\.pdf$/i,
-            ""
-        );
-
+function generateReadablePdfName(originalFileName) {
+    const safeFileName = originalFileName || `document_${Date.now()}.pdf`;
+    const fileName = safeFileName.replace(/\.pdf$/i, "");
     const now = new Date();
-
-    const formattedDate =
-        now
-            .toLocaleString("en-IN", {
-                year: "numeric",
-                month: "short",
-                day: "2-digit",
-                hour: "2-digit",
-                minute: "2-digit",
-            })
-            .replace(/,/g, "")
-            .replace(/\s/g, "_")
-            .replace(/:/g, "-");
+    const formattedDate = now
+        .toLocaleString("en-IN", {
+            year: "numeric",
+            month: "short",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+        })
+        .replace(/,/g, "")
+        .replace(/\s/g, "_")
+        .replace(/:/g, "-");
 
     return `${fileName}_${formattedDate}.pdf`;
 }
 
 // ==================== PROCESS PDF ====================
 
-export async function processPdf(
-    filePath,
-    originalFileName
-) {
+export async function processPdf(filePath, originalFileName) {
     try {
-        const loader =
-            new PDFLoader(filePath);
+        if (!fs.existsSync(filePath)) {
+            throw new Error(`File does not exist: ${filePath}`);
+        }
 
-        const docs =
-            await loader.load();
+        const dataBuffer = fs.readFileSync(filePath);
+        const data = await pdf(dataBuffer);
+        const text = data.text || "";
 
-        const splitter =
-            new RecursiveCharacterTextSplitter({
-                chunkSize: 1000,
-                chunkOverlap: 200,
-            });
+        // Generate clean display name
+        const pdfName = generateReadablePdfName(originalFileName);
 
-        const splitDocs =
-            await splitter.splitDocuments(
-                docs
-            );
+        // Delete the temporary file from multer immediately after parsing
+        try {
+            fs.unlinkSync(filePath);
+            console.log(`Successfully cleaned up temp file: ${filePath}`);
+        } catch (unlinkErr) {
+            console.error(`Error deleting temp file ${filePath}:`, unlinkErr);
+        }
 
-        const chunks =
-            splitDocs.map(
-                (doc) =>
-                    doc.pageContent
-            );
-
-        // Readable PDF name
-        const pdfName =
-            generateReadablePdfName(
-                originalFileName
-            );
-
-        // Save into vector DB
-        return await saveToVectorDB(
-            chunks,
+        return {
+            text,
             pdfName,
-            filePath
-        );
+        };
     } catch (error) {
-        console.log(error);
-
+        console.error("Error processing PDF:", error);
         throw error;
     }
 }

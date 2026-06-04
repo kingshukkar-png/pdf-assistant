@@ -1,517 +1,89 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Markdown formatting inside the chatbot bubbles */
+.markdown-answer h1,
+.markdown-answer h2,
+.markdown-answer h3 {
+  font-weight: 700;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+  color: #ffffff;
 }
 
-body {
-  background: #020617;
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
-}
+.markdown-answer h1 { font-size: 1.15rem; }
+.markdown-answer h2 { font-size: 1.05rem; }
+.markdown-answer h3 { font-size: 0.95rem; }
 
-/* ================= APP ================= */
-
-.app {
-  display: flex;
-  height: 100vh;
-  width: 100%;
-}
-
-/* ================= SIDEBAR ================= */
-
-.sidebar {
-  width: 340px;
-  min-width: 340px;
-  background: #0f172a;
-  border-right: 1px solid #1e293b;
-
-  display: flex;
-  flex-direction: column;
-
-  padding: 20px;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 30px;
-}
-
-/* ================= UPLOAD ================= */
-
-.uploadBox {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.customFileUpload {
-  background: #1e293b;
-  border: 2px dashed #334155;
-
-  border-radius: 12px;
-
-  padding: 18px;
-
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  transition: 0.3s;
-}
-
-.customFileUpload:hover {
-  border-color: #06b6d4;
-  background: #172554;
-}
-
-.customFileUpload span {
-  font-size: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.uploadBtn {
-  background: #06b6d4;
-  border: none;
-
-  color: white;
-
-  height: 50px;
-
-  border-radius: 10px;
-
-  cursor: pointer;
-
-  font-size: 15px;
-  font-weight: bold;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  transition: 0.3s;
-}
-
-.uploadBtn:hover {
-  background: #0891b2;
-}
-
-/* ================= ERROR ================= */
-
-.errorBox {
-  margin-top: 15px;
-
-  background: rgba(239, 68, 68, 0.15);
-
-  border: 1px solid rgba(239, 68, 68, 0.4);
-
-  color: #fecaca;
-
-  padding: 12px;
-
-  border-radius: 10px;
-
-  font-size: 14px;
-}
-
-/* ================= PDF LIST ================= */
-
-.pdfList {
-  margin-top: 30px;
-
-  flex: 1;
-
-  overflow-y: auto;
-}
-
-.sectionTitle {
-  font-size: 18px;
-  font-weight: bold;
-
-  margin-bottom: 18px;
-}
-
-.emptyPdf {
-  color: #94a3b8;
-  font-size: 14px;
-}
-
-.pdfCard {
-  background: #1e293b;
-
-  border: 1px solid #334155;
-
-  border-radius: 14px;
-
-  padding: 14px;
-
-  margin-bottom: 14px;
-
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-
-  gap: 12px;
-
-  transition: 0.3s;
-}
-
-.pdfCard:hover {
-  border-color: #06b6d4;
-}
-
-.activePdf {
-  border-color: #06b6d4;
-  background: #082f49;
-}
-
-.pdfContent {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-
-  flex: 1;
-
-  cursor: pointer;
-
-  min-width: 0;
-}
-
-.pdfIcon {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: #38bdf8;
-}
-
-.pdfText {
-  flex: 1;
-  min-width: 0;
-}
-
-.pdfName {
-  font-size: 14px;
-  font-weight: bold;
-
+.markdown-answer p {
+  margin-bottom: 0.5rem;
   line-height: 1.5;
-
-  word-break: break-word;
 }
 
-.pdfTime {
-  margin-top: 6px;
-
-  font-size: 12px;
-
-  color: #94a3b8;
+.markdown-answer p:last-child {
+  margin-bottom: 0;
 }
 
-.deleteBtn {
-  background: transparent;
-  border: none;
-
-  color: #ef4444;
-
-  cursor: pointer;
-
-  flex-shrink: 0;
-
-  padding-top: 4px;
+.markdown-answer ul {
+  list-style-type: disc;
+  padding-left: 1.15rem;
+  margin-bottom: 0.5rem;
 }
 
-.deleteBtn:hover {
-  color: #dc2626;
+.markdown-answer ol {
+  list-style-type: decimal;
+  padding-left: 1.15rem;
+  margin-bottom: 0.5rem;
 }
 
-/* ================= MAIN ================= */
-
-.main {
-  flex: 1;
-
-  display: flex;
-  flex-direction: column;
-
-  background: #020617;
-
-  overflow: hidden;
+.markdown-answer li {
+  margin-bottom: 0.2rem;
 }
 
-/* ================= HEADER ================= */
-
-.topBar {
-  height: 80px;
-
-  display: flex;
-  align-items: center;
-
-  padding: 0 25px;
-
-  border-bottom: 1px solid #1e293b;
-
-  background: #0f172a;
-}
-
-.topBar h2 {
-  font-size: 22px;
-
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ================= CHAT AREA ================= */
-
-.chatArea {
-  flex: 1;
-
-  overflow-y: auto;
-
-  padding: 25px;
-}
-
-/* ================= EMPTY CHAT ================= */
-
-.emptyChat {
-  height: 100%;
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 14px;
-
-  color: #94a3b8;
-}
-
-.emptyChat svg {
-  opacity: 0.7;
-}
-
-/* ================= CHAT CARD ================= */
-
-.chatCard {
-  background: #111827;
-
-  border: 1px solid #1e293b;
-
-  border-radius: 14px;
-
-  padding: 18px;
-
-  margin-bottom: 18px;
-}
-
-.questionBox {
+.markdown-answer code {
+  background-color: #0f172a;
   color: #38bdf8;
-
-  margin-bottom: 14px;
-
-  line-height: 1.6;
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  font-family: monospace;
+  font-size: 0.85em;
 }
 
-.answerBox {
-  line-height: 1.8;
-
-  color: #e2e8f0;
+.markdown-answer pre {
+  background-color: #020617;
+  border: 1px solid #1e293b;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
-.chatTime {
-  margin-top: 16px;
-
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  color: #94a3b8;
-
-  font-size: 12px;
+.markdown-answer pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
 }
 
-/* ================= ASK BOX ================= */
-
-.askBox {
-  border-top: 1px solid #1e293b;
-
-  background: #0f172a;
-
-  padding: 20px;
-
-  display: flex;
-  gap: 15px;
+.markdown-answer strong {
+  color: #f1f5f9;
+  font-weight: 600;
 }
 
-.askBox textarea {
-  flex: 1;
-
-  background: #1e293b;
-
-  border: 1px solid #334155;
-
-  border-radius: 12px;
-
-  padding: 16px;
-
-  color: white;
-
-  resize: none;
-
-  height: 90px;
-
-  font-size: 15px;
+/* Custom scrollbar utilities for dark mode consistency */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
 }
 
-.askBox textarea:focus {
-  outline: none;
-  border-color: #06b6d4;
-}
-
-.askBox button {
-  width: 150px;
-
-  border: none;
-
-  border-radius: 12px;
-
-  background: #06b6d4;
-
-  color: white;
-
-  font-size: 15px;
-  font-weight: bold;
-
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  transition: 0.3s;
-}
-
-.askBox button:hover {
-  background: #0891b2;
-}
-
-.askBox button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* ================= LOADER ================= */
-
-.spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* ================= SCROLLBAR ================= */
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
+.scrollbar-thin::-webkit-scrollbar-track {
   background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
+.scrollbar-thin::-webkit-scrollbar-thumb {
   background: #334155;
-  border-radius: 10px;
+  border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
   background: #475569;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media (max-width: 900px) {
-  .app {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    min-width: 100%;
-
-    height: auto;
-
-    border-right: none;
-    border-bottom: 1px solid #1e293b;
-  }
-
-  .main {
-    height: 100%;
-  }
-
-  .askBox {
-    flex-direction: column;
-  }
-
-  .askBox button {
-    width: 100%;
-    height: 50px;
-  }
-}
-
-/* ================= MARKDOWN ANSWER ================= */
-
-.markdownAnswer {
-  margin-top: 10px;
-  line-height: 1.8;
-  color: #f1f5f9;
-}
-
-.markdownAnswer h1,
-.markdownAnswer h2,
-.markdownAnswer h3 {
-  margin-top: 16px;
-  margin-bottom: 10px;
-  color: #ffffff;
-}
-
-.markdownAnswer p {
-  margin-bottom: 12px;
-}
-
-.markdownAnswer ul {
-  padding-left: 20px;
-  margin-bottom: 14px;
-}
-
-.markdownAnswer li {
-  margin-bottom: 8px;
-}
-
-.markdownAnswer strong {
-  color: #ffffff;
-}
-
-.markdownAnswer code {
-  background: #1e293b;
-  padding: 2px 6px;
-  border-radius: 6px;
-}
-
-.markdownAnswer pre {
-  background: #0f172a;
-  padding: 14px;
-  border-radius: 10px;
-  overflow-x: auto;
-  margin-top: 10px;
 }
